@@ -74,7 +74,7 @@ function SearchMedicine({
           }}
         >
           <Button
-            sx={{ py: 2 }}
+            sx={{ maxHeight: 45 }}
             variant="contained"
             onClick={onSearch}
             type="submit"
@@ -83,7 +83,7 @@ function SearchMedicine({
           </Button>
 
           <Button
-            sx={{ py: 2 }}
+            sx={{ maxHeight: 45 }}
             variant="outlined"
             onClick={onReset}
             type="button"

@@ -10,7 +10,7 @@ import {
   logout,
   deleteAccount
 } from "./api"
-import { Box, Button, Typography } from "@mui/material"
+import { Box, Button, Typography, AppBar, Toolbar } from "@mui/material"
 import { Logout } from "@mui/icons-material" 
 import type { Medicine, UserMedicine } from "./types"
 import SearchMedicine from "./components/SearchMedicine"
@@ -22,6 +22,9 @@ import EditMedicineDialog from "./components/EditMedicineDialog"
 import SearchResults from "./components/SearchResults"
 import AuthForm from "./components/AuthForm"
 import UserSettings from "./components/UserSettings"
+import PillIcon from "./assets/pill_icon.svg"
+import SettingsIcon from "@mui/icons-material/Settings"
+import HomeIcon from "@mui/icons-material/Home"
 
 function App() {
   const [search, setSearch] = useState("")
@@ -283,34 +286,102 @@ function App() {
 
   return (
     <div className="app">
-      <Box
-        sx={{
-          width: "100%",
-          boxSizing: "border-box",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          px: 2,
-          py: 1,
-        }}
-      >
-        <Typography variant="h6">
-          Tervetuloa, {currentUser?.userName}!
-        </Typography>
-        <Box sx={{ display: "flex", justifyContent: "center", gap: 1 }}>
-          <Button variant="outlined" onClick={viewSettings}>
-            {openSettings ? <>Etusivulle</> : <>Tilin asetukset</>}
-          </Button>
-          <Button 
-            variant="outlined" 
-            onClick={handleLogout}
-            endIcon={<Logout/>}>
-              Kirjaudu ulos
-          </Button>
-        </Box>
+      <Box sx={{ flexGrow: 1 }}>
+        <AppBar position="static">
+          <Toolbar
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "1fr auto 1fr",
+              alignItems: "center",
+              gap: 2,
+            }}
+          >
+            <Box sx={{ display: "flex", alignItems: "center", minWidth: 0 }}>
+              <Box
+                component="img"
+                src={PillIcon}
+                alt="Lääkelista"
+                sx={{
+                  width: 36,
+                  height: 36,
+                  mr: 1.5,
+                  flexShrink: 0,
+                }}
+              />
+
+              <Typography
+                variant="h6"
+                noWrap
+                sx={{ 
+                  color: "primary.contrastText",
+                  display: { xs: "none", sm: "block" } 
+                }}
+              >
+                Lääkelista
+              </Typography>
+            </Box>
+
+            <Typography
+              variant="h6"
+              sx={{
+                color: "primary.contrastText",
+                textAlign: "center",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Tervetuloa, {currentUser?.userName}!
+            </Typography>
+
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "flex-end",
+                alignItems: "center",
+                gap: 1,
+              }}
+            >
+              <Button 
+                sx={{
+                  color: "#FFFFFF",
+                  borderColor: "#FFFFFF",
+                  "&:hover": {
+                    borderColor: "#FFFFFF",
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                  },
+                }}
+                variant="outlined"
+                onClick={viewSettings}
+                startIcon={
+                  openSettings
+                    ? <HomeIcon />
+                    : <SettingsIcon />
+                }
+              >
+                {openSettings ? "Etusivulle" : "Tilin asetukset"}
+              </Button>
+
+              <Button
+                sx={{
+                  color: "#FFFFFF",
+                  borderColor: "#FFFFFF",
+                  "&:hover": {
+                    borderColor: "#FFFFFF",
+                    backgroundColor: "rgba(255, 255, 255, 0.1)",
+                  },
+                }}
+                variant="outlined"
+                onClick={handleLogout}
+                startIcon={<Logout />}
+              >
+                Kirjaudu ulos
+              </Button>
+            </Box>
+          </Toolbar>
+        </AppBar>
       </Box>
       <Box 
         sx={{
+          marginTop: 5,
           display: "flex",
           flexDirection: "column",
           width: "100%",

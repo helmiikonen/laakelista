@@ -1,21 +1,14 @@
 import type { UserMedicine } from "../types"
-import { useState } from "react"
 import {
-  Card,
-  CardContent,
-  CardActions,
   Typography,
-  Button,
-  Box
+  Box,
+  Chip,
+  IconButton,
+  Tooltip
 } from "@mui/material"
-import { 
-  Medication, 
-  Schedule, 
-  Receipt, 
-  ShoppingCart, 
-  ExpandMore,
-  ExpandLess
-} from "@mui/icons-material"
+import InfoIcon from '@mui/icons-material/Info';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
 
 type UserMedicineCardProps = {
   userMedicine: UserMedicine
@@ -29,135 +22,78 @@ function UserMedicineCard({
   onEdit,
 }: UserMedicineCardProps) {
 
-  const [viewMore, setViewMore] = useState(false)
-
   return (
-    <Card
-      sx={{
-        width: "100%",
-        boxSizing: "border-box",
-      }}>
       <Box>
-        <Box sx={{display:"flex", justifyContent:"space-between", alignItems:"center"}}>
-          <CardContent>
-            <Typography>
-              {userMedicine.medicineName} {userMedicine.medicineStrength}
+        <Box 
+          sx={{
+            margin: 2,
+            display:"grid", 
+            gridTemplateColumns: "1.5fr 1.5fr 1fr 1fr 1fr",
+            justifyItems:"stretch",
+            gap: 2
+          }}>
+            <Box 
+              sx={{
+                display:"grid", 
+                gridTemplateRows: "1fr 1fr",
+                justifyItems: "left"
+              }}>
+              <Typography variant="subtitle1">
+                {userMedicine.medicineName}
+              </Typography>
+              <Typography variant="body2"
+                sx={{width: "100%", textAlign: "left"}}>
+                {userMedicine.medicineStrength}
+              </Typography>
+            </Box>
+            
+            <Typography variant="body2"
+              sx={{width: "100%", textAlign: "left"}}>
+              {userMedicine.dosage}
             </Typography>
-          </CardContent>
-          <CardActions>
-            <Button 
-              onClick={() => setViewMore(!viewMore)}
-              startIcon={viewMore ? <ExpandLess/> : <ExpandMore/>}>
-                {viewMore ? "Piilota" : "Näytä"}
-            </Button>
-          </CardActions>
+            <Typography variant="body2"
+              sx={{width: "100%", textAlign: "left"}}>
+              {userMedicine.purpose}
+            </Typography>
+            <Chip sx={{marginRight: 1}}
+              label={userMedicine.prescriptionStatus === "R" ? "Reseptilääke" : "Itsehoitolääke"}
+              size="small"
+              color={userMedicine.prescriptionStatus === "R" ? "warning" : "success"}
+            />
+            <Box sx={{display: "flex", flexDirection: "row", justifyItems: "stretch", gap: 1}}>
+              <Tooltip 
+                title={userMedicine.notes? userMedicine.notes : "Ei lisätietoja"}
+                placement="top"
+              >
+                <IconButton color="primary">
+                  <InfoIcon/>
+                </IconButton>
+              </Tooltip>
+              <Tooltip 
+                title="Muokkaa" 
+                placement="top"
+              >
+                <IconButton
+                  onClick={() => onEdit(userMedicine)}
+                  color="primary"
+                >
+                  <EditIcon/>
+                </IconButton>
+              </Tooltip>
+              <Tooltip 
+                title="Poista"
+                placement="top"
+              >
+                <IconButton
+                  onClick={() => onDelete(userMedicine)}
+                  color="primary"
+                >
+                  <DeleteIcon/>
+                </IconButton>
+              </Tooltip>
+            </Box>
         </Box>
-        {viewMore && (
-        <>
-        <CardContent>
-          {userMedicine.activeIngredient && (
-            <Typography variant="body2" color="text.secondary">
-              <strong>Vaikuttava aine:</strong>{" "}
-              {userMedicine.activeIngredient}
-            </Typography>
-          )}
-          {userMedicine.medicineDosageForm && (
-            <Typography variant="body2" color="text.secondary">
-              <strong>Lääkemuoto:</strong>{" "}
-              {userMedicine.medicineDosageForm}
-            </Typography>
-          )}
-          <Typography variant="body2">
-            <strong>Käyttötarkoitus:</strong>{" "}
-            {userMedicine.purpose}
-          </Typography>
-          <Typography variant="body2">
-            <strong>Annostus:</strong>{" "}
-            {userMedicine.dosage}
-          </Typography>
-          <Box 
-            sx={{
-              mt: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1,
-              width: "100%",
-            }}
-          >
-            {userMedicine.regularMedicine ? 
-            <>
-              <Schedule/>
-              <Typography variant="body2">
-                  Säännöllinen lääke
-              </Typography>
-            </> :
-            <>
-              <Medication/>
-              <Typography variant="body2">
-                  Tarvittaessa otettava
-              </Typography>
-            </>}
-          </Box>
-          
-          {userMedicine.prescriptionStatus && (
-          <Box
-            sx={{
-              mt: 2,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 1,
-              width: "100%",
-            }}
-          >
-            {userMedicine.prescriptionStatus === "R" ? (
-              <>
-                <Receipt />
-                <Typography variant="body2">
-                  Reseptilääke
-                </Typography>
-              </>
-            ) : userMedicine.prescriptionStatus === "K" ? (
-              <>
-                <ShoppingCart />
-                <Typography variant="body2">
-                  Itsehoitolääke
-                </Typography>
-              </>
-            ) : null}
-          </Box>
-        )}
-
-          {userMedicine.notes && (
-            <Typography variant="body2" sx={{marginTop: 2}}>
-              <strong>Lisätiedot:</strong>{" "}
-              {userMedicine.notes}
-            </Typography>
-          )}
-          
-        </CardContent>
-        <CardActions sx={{display: "flex", flexDirection: "row", justifyContent: "center"}}>
-          <Button
-            size="small"
-            variant="outlined"
-            onClick={() => onEdit(userMedicine)}
-          >
-            Muokkaa
-          </Button>
-          <Button
-            size="small"
-            color="error"
-            variant="outlined"
-            onClick={() => onDelete(userMedicine)}
-          >
-            Poista
-          </Button>
-        </CardActions>
-        </>
-      )}
       </Box>
-    </Card>
   )
 }
 

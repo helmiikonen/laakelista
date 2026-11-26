@@ -126,13 +126,13 @@ function UserSettings({
         <Box sx={{display:"flex", flexDirection:"column", width: "100%", maxWidth: 600}}>
           <Typography variant="body1" sx={{margin:1}}>Käyttäjätunnus: {currentUser?.userName}</Typography>
           <Button 
-            variant="outlined" 
+            variant="contained" 
             sx={{margin:1}} 
             onClick={handleClickChangeUsername}>
               Vaihda käyttäjätunnus
           </Button>
           <Button 
-            variant="outlined" 
+            variant="contained" 
             sx={{margin:1}} 
             onClick={handleClickChangePassword}>
               Vaihda salasana

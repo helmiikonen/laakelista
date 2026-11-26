@@ -6,7 +6,7 @@ Projektin backend on toteutettu ASP.NET Corella ja tietokantana käytetään SQL
 
 Frontend on toteutettu React/Typescript-pohjaisena ja käyttöliittymäelementteihin ja tyyleihin on käytetty Material UI-kirjastoa. 
 
-Sovellus on edelleen työn alla ja seuraavana kehitysvaiheena on käyttöliittymän ulkoasun ja käytettävyyden parantaminen. Myöhemmin on tarkoituksena siirtää sovellus palvelimelle ja julkaista verkossa.
+Sovellus on edelleen työn alla ja tällä hetkellä kehityksessä on käyttöliittymän ulkoasun ja käytettävyyden parantaminen. Myöhemmin on tarkoituksena siirtää sovellus palvelimelle ja julkaista verkossa.
 
 
 ## Ominaisuudet
